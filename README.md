@@ -11,8 +11,29 @@ Jogo da memória com tema BLACKPINK, feito só com HTML, CSS e JavaScript (sem f
 - Se o Firebase estiver fora do ar, o jogo continua funcionando com um ranking salvo no próprio aparelho.
 
 ## Estrutura
-- `docs/`: o site, publicado pelo GitHub Pages
-- `firestore.rules` e `firestore.indexes.json`: regras de segurança e índice do ranking
+```
+memoria-blackpink/
+├── index.html              # página do jogo
+├── style.css               # visual (preto e rosa, responsivo)
+├── script.js               # lógica do jogo
+├── firebase.js             # ranking no Cloud Firestore
+├── .nojekyll               # GitHub Pages serve os arquivos sem Jekyll
+├── firebase.json           # aponta para as regras e o índice do Firestore
+├── .firebaserc             # projeto Firebase padrão
+├── firestore.rules         # regras de segurança do ranking
+├── firestore.indexes.json  # índice (jogadas ↑, tempo ↑)
+└── .vscode/                # Live Server + Prettier
+```
+O site é publicado pelo GitHub Pages a partir da raiz da branch `main`.
 
 ## Rodar localmente
-Na pasta do projeto: `python -m http.server 8000 --directory docs` e abra http://localhost:8000
+1. Abra a pasta no VS Code e instale as extensões recomendadas (**Live Server** e **Prettier**).
+2. Abra o `index.html` e clique em **Go Live** na barra de status (canto inferior direito).
+3. O jogo abre em http://127.0.0.1:5500
+
+> Abrir o `index.html` com dois cliques não funciona: o jogo usa módulos JavaScript, que precisam de um servidor.
+
+## Publicar as regras do Firestore
+```
+firebase deploy --only firestore
+```
