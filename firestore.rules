@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Ranking do jogo da memória ----------
+    match /ranking/{docId} {
+      // Qualquer pessoa pode ler o ranking
+      allow read: if true;
+
+      // Criação só com exatamente os 4 campos e valores válidos
+      allow create: if request.resource.data.keys().hasOnly(['nome', 'jogadas', 'tempo', 'data'])
+        && request.resource.data.keys().hasAll(['nome', 'jogadas', 'tempo', 'data'])
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 1
+        && request.resource.data.nome.size() <= 20
+        && request.resource.data.jogadas is number
+        && request.resource.data.jogadas >= 8
+        && request.resource.data.jogadas <= 500
+        && request.resource.data.tempo is number
+        && request.resource.data.tempo >= 1
+        && request.resource.data.tempo <= 3600
+        && request.resource.data.data == request.time;
+
+      // Ninguém altera nem apaga pontuações
+      allow update, delete: if false;
+    }
+
+    // ---------- Qualquer outra coleção: bloqueada ----------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>BLACKPINK • Jogo da Memória</title>
+
+  <!-- Fonte do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ===================== TELA INICIAL ===================== -->
+  <main id="tela-inicial" class="tela ativa">
+    <h1 class="logo">BLACK<span>PINK</span></h1>
+    <p class="subtitulo">Jogo da Memória</p>
+
+    <form id="form-jogador" class="card-painel" autocomplete="off">
+      <label for="nome-jogador">Seu nome</label>
+      <input id="nome-jogador" type="text" maxlength="20" placeholder="Ex.: Blink123" required>
+      <button type="submit" class="botao">Jogar</button>
+    </form>
+
+    <section class="card-painel ranking">
+      <h2>🏆 Top 10</h2>
+      <p id="ranking-aviso" class="aviso" hidden></p>
+      <ol id="lista-ranking">
+        <li class="vazio">Carregando ranking…</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- ===================== TELA DO JOGO ===================== -->
+  <main id="tela-jogo" class="tela">
+    <header class="placar">
+      <button id="botao-voltar" class="botao-icone" type="button" aria-label="Voltar ao início">←</button>
+      <div class="placar-item">
+        <span class="placar-rotulo">Jogadas</span>
+        <span id="contador-jogadas" class="placar-valor">0</span>
+      </div>
+      <div class="placar-item">
+        <span class="placar-rotulo">Tempo</span>
+        <span id="cronometro" class="placar-valor">00:00</span>
+      </div>
+    </header>
+
+    <!-- As cartas são criadas pelo script.js -->
+    <div id="tabuleiro" class="tabuleiro" aria-label="Tabuleiro do jogo da memória"></div>
+  </main>
+
+  <!-- ===================== MODAL DE VITÓRIA ===================== -->
+  <div id="modal-vitoria" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-vitoria" hidden>
+    <div class="modal-conteudo">
+      <h2 id="titulo-vitoria">💖 Você venceu! 💖</h2>
+      <p class="modal-nome" id="modal-nome"></p>
+      <div class="modal-resultado">
+        <div>
+          <span class="placar-rotulo">Tempo</span>
+          <strong id="modal-tempo">00:00</strong>
+        </div>
+        <div>
+          <span class="placar-rotulo">Jogadas</span>
+          <strong id="modal-jogadas">0</strong>
+        </div>
+      </div>
+      <p id="modal-status" class="aviso">Salvando no ranking…</p>
+      <div class="modal-botoes">
+        <button id="botao-jogar-novamente" class="botao" type="button">Jogar de novo</button>
+        <button id="botao-inicio" class="botao botao-secundario" type="button">Ver ranking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- script.js importa as funções de firebase.js (ambos são módulos ES) -->
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
